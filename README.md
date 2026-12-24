@@ -5,6 +5,7 @@ A single repository for small projects created while learning Python and Codex.
 ## Projects
 
 - [`projects/hello-world`](projects/hello-world/README.md): the first Python program.
+- [`projects/langchain-chat`](projects/langchain-chat/README.md): a terminal chat app using LangChain and an OpenAI Platform API key.
 
 ## How to use this workspace
 
