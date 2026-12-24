@@ -1,43 +1,49 @@
-# LangChain Chat
+# LangChain Chat with Ollama
 
-A small terminal chat app built with LangChain's `ChatOpenAI` integration. It
-keeps the messages from the current run in memory, so replies can use the earlier
+A small terminal chat app built with LangChain's `ChatOllama` integration. It
+keeps messages from the current run in memory, so replies can use earlier
 turns. `/reset` clears that history and `/quit` exits.
 
-## Important: API key
+The model runs locally through Ollama. No OpenAI API key is needed. The first
+model download requires internet and about 2 GB of disk space; after that, chat
+requests are sent to the local Ollama service at `http://localhost:11434`.
 
-This app needs an **OpenAI Platform API key** in `OPENAI_API_KEY`. A ChatGPT
-login or subscription does not provide API authentication for this app. API
-usage is billed separately from ChatGPT; check your Platform billing and model
-access before sending requests.
+## 1. Install Ollama and download a model
 
-Create a key in the [OpenAI Platform API keys page](https://platform.openai.com/api-keys).
-Keep it in your local `.env` file. Do not commit or share that file.
+Install Ollama for Windows from [ollama.com/download/windows](https://ollama.com/download/windows), then open Ollama. In a new PowerShell window, download the starter model:
 
-## Set up on Windows
+```powershell
+ollama pull llama3.2:3b
+ollama list
+```
 
-From this folder in PowerShell:
+The model name in the app must match a model shown by `ollama list`.
+
+## 2. Install Python dependencies
+
+From this project folder:
 
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 Copy-Item .env.example .env
-notepad .env
 ```
 
-Replace the placeholder value of `OPENAI_API_KEY` in `.env` with your key.
-Then start the app:
+The `.env` file lets you change the model or Ollama address. You can leave the
+default values as they are.
+
+## 3. Start the chat app
 
 ```powershell
 python chat_app.py
 ```
 
-Type `/reset` to clear conversation history or `/quit` to exit. Conversation
-history is held only in memory and is discarded when the program exits.
+Type `/reset` to clear conversation history or `/quit` to exit. History is
+held only in memory and is discarded when the program exits.
 
 ## Files
 
-- `chat_app.py`: command-line conversation loop and LangChain model setup.
+- `chat_app.py`: terminal conversation loop and LangChain model setup.
 - `requirements.txt`: Python packages used by the app.
-- `.env.example`: safe template; the real `.env` file is ignored by Git.
+- `.env.example`: optional local settings template; `.env` is ignored by Git.

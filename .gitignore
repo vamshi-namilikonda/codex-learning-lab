@@ -3,6 +3,5 @@ __pycache__/
 .venv/
 venv/
 
-# Local API credentials
+# Local environment settings; do not commit .env files.
 .env
-

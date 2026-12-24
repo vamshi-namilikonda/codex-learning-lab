@@ -1,10 +1,10 @@
-"""A small command-line chat app using LangChain and OpenAI."""
+"""A small command-line chat app using LangChain and local Ollama."""
 
 import os
 
 from dotenv import load_dotenv
 from langchain_core.messages import HumanMessage, SystemMessage
-from langchain_openai import ChatOpenAI
+from langchain_ollama import ChatOllama
 
 
 SYSTEM_PROMPT = "You are a helpful, clear, and friendly assistant."
@@ -14,18 +14,13 @@ def main() -> None:
     """Start a chat session in the terminal."""
     load_dotenv()
 
-    if not os.getenv("OPENAI_API_KEY"):
-        raise SystemExit(
-            "OPENAI_API_KEY is missing. Copy .env.example to .env and add an "
-            "OpenAI Platform API key. A ChatGPT sign-in is not an API key."
-        )
-
-    model_name = os.getenv("OPENAI_MODEL", "gpt-5-nano")
-    model = ChatOpenAI(model=model_name)
+    model_name = os.getenv("OLLAMA_MODEL", "llama3.2:3b")
+    ollama_url = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
+    model = ChatOllama(model=model_name, base_url=ollama_url)
     messages = [SystemMessage(content=SYSTEM_PROMPT)]
 
     print(
-        f"LangChain chat is ready ({model_name}). "
+        f"Local LangChain chat is ready ({model_name}). "
         "Type /quit to exit or /reset to clear history.\n"
     )
 
@@ -51,7 +46,11 @@ def main() -> None:
             response = model.invoke(messages)
         except Exception as error:
             messages.pop()  # Keep history valid so the user can retry.
-            print(f"Request failed: {error}\n")
+            print(
+                f"Could not reach Ollama or load {model_name}. Make sure "
+                "Ollama is running and the model is downloaded. "
+                f"Details: {error}\n"
+            )
             continue
 
         messages.append(response)
